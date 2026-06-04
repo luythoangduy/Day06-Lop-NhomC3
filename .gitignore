@@ -14,3 +14,7 @@ prototype/.env
 prototype/.env.local
 prototype/server/.env
 prototype/server/node_modules/
+codebase/prototype/.env
+codebase/prototype/.env.local
+codebase/prototype/server/.env
+codebase/prototype/server/node_modules/

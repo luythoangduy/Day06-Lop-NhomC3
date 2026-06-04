@@ -77,6 +77,7 @@ export function createOpenAIClient() {
     return new OpenAI({
       apiKey: key,
       baseURL: process.env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com/v1beta/openai",
+      timeout: 10000,
     });
   }
 
@@ -85,6 +86,7 @@ export function createOpenAIClient() {
   return new OpenAI({
     apiKey: key,
     baseURL: process.env.OPENAI_BASE_URL || undefined,
+    timeout: 10000,
   });
 }
 

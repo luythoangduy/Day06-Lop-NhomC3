@@ -1,84 +1,69 @@
-# Day 05 Lab — Khởi Động Dự Án AI Product
+# Day06-Lop-NhomC3 - MediLich
 
-> Tìm vấn đề thật → gom bằng chứng → chốt một lát cắt nhỏ → viết thin SPEC → sẵn sàng build prototype trong Day 06.
+MediLich la prototype Healthcare giup nguoi benh hoac nguoi nha chuyen anh/PDF don thuoc thanh lich uong thuoc co the xac nhan, kem the thong tin thuoc bang tieng Viet. AI tham gia o vai tro augmentation: doc don, trich xuat thuoc-lieu-tan suat, goi y lich va thong tin thuoc; nguoi dung luon xac nhan/chinh sua truoc khi luu.
 
-Day 05 không phải một buổi học đầy đủ về AI Product Management. Đây là ngày **khởi động mini-hackathon Day 06**. Cuối ngày, nhóm chưa cần có prototype hoàn chỉnh, nhưng phải đủ rõ để sáng mai build ngay.
+## Thanh vien
 
-## Tài liệu trong folder này
+| Ma hoc vien | Ho va ten | Vai tro chinh |
+|---|---|---|
+| 2A202600963 | Nguyen Hoang Minh | Backend, OCR va AI parse |
+| 2A202600601 | Luong Quoc Dung | Frontend va UX prototype |
+| 2A202600774 | Hoang Khuong Duy | Research, evidence va QA failure path |
+| 2A202600716 | Cu Tien Nam | SPEC, noi dung thuoc va demo script |
 
-Folder này được chia theo đúng việc cần làm:
+## Phan cong cong viec
 
-| Folder / File | Dùng để làm gì |
-|---|---|
-| `01-invidual-workshop/app-teardown.md` | Bài mổ app AI thật: dùng thử, vẽ flow, tìm path yếu, viết finding thành quyết định product. |
-| `02-group-spec/` | Bộ template cho phần nhóm: gom bằng chứng, chuyển evidence thành insight/opportunity/build slice, và viết thin SPEC cuối Day 05. |
-| `docs/` | PRD và Technical Design của MediLịch MVP, đã khớp với prototype hiện tại. |
-| `prototype/` | Web prototype MediLịch: frontend tĩnh + Node/Express backend cho OpenAI, VietOCR tùy chọn, citations Vinmec và tìm nhà thuốc gần. |
-| `prototype/server/` | Backend chạy demo tại `http://localhost:3000`; giữ `OPENAI_API_KEY` trong `.env`. |
+| Thanh vien | Phu trach | Artifact |
+|---|---|---|
+| Nguyen Hoang Minh | OpenAI Vision/parse, VietOCR optional, API backend | `codebase/prototype/server/`, `codebase/prototype/fixtures/`, `codebase/prototype/js/api.js`, `codebase/prototype/js/parse.js` |
+| Luong Quoc Dung | Giao dien Android web, upload/review/lich/the thuoc | `codebase/prototype/index.html`, `codebase/prototype/css/styles.css`, `codebase/prototype/js/app.js` |
+| Hoang Khuong Duy | Bang chung, test duong loi va guardrail | `spec/evidence-pack.md`, `evidences/`, fixture risky/low-confidence |
+| Cu Tien Nam | SPEC, synthesis, drug cards va kich ban demo | `spec/spec.md`, `spec/synthesis-decide-toolkit.md`, `codebase/prototype/data/drugs.json`, `codebase/prototype/demo-script.md` |
 
-## Cấu trúc repo nộp bài Day 06
-
-Mỗi học viên nộp **một repo cá nhân**:
-
-```text
-Day06-MãHọcViên-HọVàTên
-├── 01-invidual-workshop/
-└── 02-group-spec/
-```
-
-Trong đó:
-
-- `01-invidual-workshop/`: phần reflection cá nhân, nêu rõ vai trò, việc đã làm, phần AI hỗ trợ, và bài học sau demo.
-- `02-group-spec/`: bản làm chung của nhóm. Mỗi học viên copy bản cuối vào repo cá nhân của mình.
-
-## Đọc file nào để làm gì?
-
-1. Làm `01-invidual-workshop/app-teardown.md` khi lớp mổ Moni / NEO / V-AI hoặc app theo track.
-2. Dùng các template trong `02-group-spec/` để gom evidence, chốt insight/opportunity/build slice, và viết thin SPEC trước khi rời lớp.
-
-## Cuối Day 05 cần có gì?
-
-| Artifact | Cần thể hiện rõ |
-|---|---|
-| Evidence pack | User/pain có bằng chứng, không tự bịa. Có self-use và ít nhất một nguồn ngoài nhóm hoặc kế hoạch lấy nguồn rõ. |
-| Opportunity statement | Bằng chứng nói gì sâu hơn về user; vì sao đây là việc đáng sửa. |
-| Build slice | Một user, một task, một AI decision, một output. Không build cả app. |
-| Auto/Aug decision | AI gợi ý hay tự làm? Human giữ quyền ở đâu? |
-| Four paths | Happy, low-confidence, failure, correction. |
-| Failure mode | Một lỗi nguy hiểm nhất và cách prototype xử lý. |
-| Owner plan | Ai phụ trách research, SPEC, prototype, test, demo, repo. |
-
-## Flow cuối Day 05
+## Cau truc nop bai
 
 ```text
-16:00  Chọn track/app
-16:15  Self-use + tìm evidence nhanh
-16:45  Gom evidence -> insight
-17:00  Chốt build slice + owner plan
-Tối    Hoàn thiện evidence pack + thin SPEC draft
+Day06-Lop-NhomC3/
+├── README.md
+├── spec/
+│   ├── spec.md
+│   ├── evidence-pack.md
+│   └── synthesis-decide-toolkit.md
+└── codebase/
+    ├── README.md
+    ├── data/
+    └── prototype/
+        ├── index.html
+        ├── css/
+        ├── js/
+        ├── data/
+        ├── fixtures/
+        └── server/
 ```
 
-## Điều quan trọng nhất
+## Cach chay prototype
 
-- Track chỉ là **miền app thật**, không phải scope.
-- Nhóm không được nộp ý tưởng kiểu "AI assistant cho healthcare" hoặc "chatbot cho travel".
-- Một build slice tốt có dạng:
-
-```text
-Cho [user cụ thể] đang [task/workflow],
-prototype dùng AI để [augment/automate hành động hẹp],
-tạo ra [output],
-và xử lý [failure mode] bằng [mitigation].
+```powershell
+cd codebase\prototype\server
+copy .env.example .env
+# Dien OPENAI_API_KEY vao .env neu muon demo AI live
+npm install
+npm start
 ```
 
-Ví dụ:
+Mo `http://localhost:3000`.
 
-```text
-Cho bệnh nhân lần đầu không biết chọn chuyên khoa,
-prototype dùng AI để hỏi 3 câu và gợi ý 2-3 chuyên khoa phù hợp,
-đồng thời chuyển sang hướng dẫn khẩn cấp/người thật nếu có red flag.
-```
+Neu khong co API key hoac mat mang, mo app va dung tab Demo/fixture de chay happy case, low-confidence case va risky/failure case.
 
----
+## Cong cu va API da dung
 
-*Day 05 Lab — Batch 02 · AI Product Kickoff Sprint*
+- Frontend: Vanilla JavaScript ES Modules, HTML, CSS.
+- Backend: Node.js, Express, multer.
+- AI/OCR: OpenAI-compatible API cho Vision/parse JSON; ho tro Gemini OpenAI-compatible base URL qua env.
+- OCR tuy chon: VietOCR Python Flask service.
+- Data/demo: local fixtures, `data/drugs.json` va du lieu registry trong `codebase/data/`.
+- Lookup/phu tro: Vinmec citation lookup, MOH registry demo data, OpenStreetMap Overpass cho nha thuoc/benh vien gan.
+
+## Demo slice
+
+Nguoi dung upload anh don thuoc in/digital, AI trich xuat danh sach thuoc, man hinh Review bat buoc hien confidence/warning, nguoi dung sua neu can roi luu lich uong. Tab Thuoc hien the thong tin thuoc, citation va badge doi chieu danh muc; tab Lich/Nhac hien cac lan uong trong ngay.
